@@ -1,0 +1,53 @@
+# Random Password Generator (Beginner + Advanced)
+
+**Oasis Infobyte SIP – Python Programming – Task 3**
+
+Two versions of a password generator:
+
+| File | Tier | Interface |
+|------|------|-----------|
+| `password_generator.py` | Beginner | Command line (`random`, `string`) |
+| `password_generator_advanced.py` | Advanced | GUI (`tkinter`, `secrets`, `pyperclip`) |
+
+## Beginner Features
+- Length prompt (minimum 8 enforced)
+- Choose uppercase, lowercase, numbers, symbols (at least 2 required)
+- Input validation for invalid length / too few types
+- Generate another password without restarting
+
+## Advanced Features
+- GUI with slider (length 8–64) and checkboxes for character types
+- Uses `secrets` (cryptographically secure), not `random`
+- Strength indicator: Weak / Medium / Strong with coloured bar (based on length and character diversity)
+- Guaranteed at least one character from each selected type
+- Password auto-copies to clipboard on generation (`pyperclip`; falls back to tkinter clipboard)
+- Checkbox to exclude ambiguous characters (0, O, 1, l, I)
+- History of last 5 passwords, kept in memory only and never written to file
+
+## How to Run
+Requires Python 3.6+.
+
+```bash
+# Beginner
+python password_generator.py
+
+# Advanced
+pip install pyperclip
+python password_generator_advanced.py
+```
+
+On Linux you may also need `sudo apt install python3-tk` (and `xclip` for pyperclip).
+
+## How Generation Works
+1. Pick one random character from each selected type (guarantees variety).
+2. Fill the remaining length from the combined pool.
+3. Shuffle so the guaranteed characters are not at fixed positions.
+
+## Security & Privacy Notes
+- The advanced version uses `secrets`, which is designed for passwords and tokens.
+- Passwords are never saved to disk or sent over a network.
+- History exists only while the app is open.
+- The beginner version uses `random` as the task specifies; it is not suitable for real security use.
+
+## Screenshots
+Add your screenshots here.
